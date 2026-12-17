@@ -1,1 +1,1058 @@
+<!doctype html>
+<html lang="fa" dir="rtl" data-theme="dark">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,viewport-fit=cover">
+<meta name="theme-color" id="themeMeta" content="#08030b">
+<title>TM NETWORK</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Unbounded:wght@600;800&family=Vazirmatn:wght@400;600;800&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg1:#08030b;--bg2:#1c0712;--txt:#f8eff3;--sub:rgba(248,239,243,.55);
+  --card:rgba(255,255,255,.055);--card2:rgba(255,255,255,.1);--brd:rgba(255,255,255,.12);
+  --acc:#ff2d55;--acc2:#ff6a3d;--ok:#2fd06a;--bad:#ff453a;
+  --glass:rgba(16,5,11,.68);--navglass:rgba(255,255,255,.06);
+}
+html[data-theme=light]{
+  --bg1:#fff6f7;--bg2:#ffe7ec;--txt:#2a0d17;--sub:rgba(42,13,23,.55);
+  --card:rgba(255,255,255,.72);--card2:rgba(255,255,255,.96);--brd:rgba(224,31,79,.14);
+  --glass:rgba(255,255,255,.82);--navglass:rgba(255,255,255,.55);
+}
+html[data-theme=dark]{color-scheme:dark}
+html[data-theme=light]{color-scheme:light}
+*{margin:0;padding:0;box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+body{font-family:Vazirmatn,sans-serif;color:var(--txt);min-height:100vh;overflow-x:hidden;background:var(--bg1)}
+body::before{content:'';position:fixed;inset:0;z-index:-2;pointer-events:none;background:
+  radial-gradient(60% 38% at 88% -6%,rgba(255,45,85,.30),transparent 60%),
+  radial-gradient(45% 30% at 8% 10%,rgba(255,106,61,.16),transparent 55%),
+  linear-gradient(180deg,var(--bg1),var(--bg2) 42%,var(--bg1));}
+.en{font-family:'Unbounded',Vazirmatn,sans-serif;letter-spacing:.5px}
+button{font-family:inherit;cursor:pointer;border:0;background:none;color:inherit}
+input,select,textarea{font-family:inherit;color:var(--txt)}
+.sub{color:var(--sub)} .sm{font-size:12px}
+.hint{color:var(--sub);font-size:12.5px;line-height:1.9;margin-top:10px}
 
+/* ---------- Splash ---------- */
+#splash{position:fixed;inset:0;z-index:300;display:grid;place-items:center;
+  background:radial-gradient(50% 30% at 50% 20%,rgba(255,45,85,.25),transparent 70%),var(--bg1);
+  transition:opacity .45s ease,visibility .45s}
+#splash.hide{opacity:0;visibility:hidden}
+.slogo{width:78px;height:78px;border-radius:26px;display:grid;place-items:center;font-size:26px;font-weight:800;color:#fff;
+  background:linear-gradient(135deg,var(--acc),var(--acc2));box-shadow:0 14px 44px rgba(255,45,85,.5);
+  animation:spulse 1.1s ease-in-out infinite}
+@keyframes spulse{0%,100%{transform:scale(1)}50%{transform:scale(1.06)}}
+
+/* ---------- Header ---------- */
+#top{position:sticky;top:0;z-index:40;display:flex;align-items:center;gap:12px;
+  padding:14px 18px;background:var(--glass);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);
+  border-bottom:1px solid var(--brd);max-width:460px;margin:0 auto}
+.logo{width:42px;height:42px;border-radius:14px;display:grid;place-items:center;font-size:15px;font-weight:800;color:#fff;
+  background:linear-gradient(135deg,var(--acc),var(--acc2));box-shadow:0 6px 18px rgba(255,45,85,.4)}
+.hname{font-weight:800;font-size:16px}
+.hsub{font-size:11.5px;color:var(--sub)}
+
+/* ---------- Layout ---------- */
+#app{max-width:460px;margin:0 auto;padding:16px 16px calc(130px + env(safe-area-inset-bottom))}
+.screen{display:none}
+.screen.active{display:block;animation:fadeUp .35s cubic-bezier(.22,1,.36,1)}
+.pt{font-size:19px;font-weight:800;margin:8px 0 14px}
+.st{font-size:15px;font-weight:800;margin:22px 0 10px}
+.card{background:var(--card);border:1px solid var(--brd);border-radius:20px;padding:16px;
+  transition:transform .2s cubic-bezier(.22,1,.36,1)}
+@keyframes fadeUp{from{transform:translateY(16px);opacity:0}to{transform:none;opacity:1}}
+
+/* ---------- Buttons ---------- */
+.btn{position:relative;overflow:hidden;display:inline-flex;align-items:center;justify-content:center;width:100%;
+  border-radius:16px;padding:14px 18px;font-size:15px;font-weight:700;color:#fff;
+  background:linear-gradient(135deg,var(--acc),var(--acc2));box-shadow:0 8px 24px rgba(255,45,85,.35);
+  transition:transform .15s ease,box-shadow .25s ease;touch-action:manipulation}
+.btn:active{transform:scale(.96)}
+.btn.ghost{background:var(--card2);color:var(--txt);border:1px solid var(--brd);box-shadow:none}
+.btn.disabled{opacity:.45;pointer-events:none}
+.mini{position:relative;overflow:hidden;border-radius:12px;padding:8px 14px;font-size:12.5px;font-weight:700;
+  background:var(--card2);border:1px solid var(--brd);transition:transform .15s;touch-action:manipulation}
+.mini:active{transform:scale(.94)}
+.mini.ok{background:rgba(47,208,106,.16);border-color:rgba(47,208,106,.4);color:var(--ok)}
+.mini.bad{background:rgba(255,69,58,.14);border-color:rgba(255,69,58,.4);color:var(--bad)}
+.mini.acc{background:linear-gradient(135deg,var(--acc),var(--acc2));color:#fff;border:0;box-shadow:0 5px 14px rgba(255,45,85,.35)}
+.ripple{position:absolute;border-radius:50%;background:rgba(255,255,255,.35);transform:scale(0);
+  animation:rip .55s ease-out forwards;pointer-events:none}
+@keyframes rip{to{transform:scale(3.4);opacity:0}}
+
+/* ---------- Home ---------- */
+.status{display:flex;align-items:center;gap:10px;font-size:13.5px;font-weight:600;margin-bottom:14px;padding:12px 16px}
+.dot{width:9px;height:9px;border-radius:50%;background:var(--ok);box-shadow:0 0 0 0 rgba(47,208,106,.5);animation:pulse 2.2s infinite}
+.dot.off{background:var(--bad);box-shadow:none;animation:none}
+@keyframes pulse{70%{box-shadow:0 0 0 9px rgba(47,208,106,0)}100%{box-shadow:0 0 0 0 rgba(47,208,106,0)}}
+.hero{text-align:center;padding:28px 18px;overflow:hidden}
+.hero-eyebrow{font-size:13px;color:var(--sub);font-weight:600}
+.hero-t{font-size:33px;font-weight:800;margin:6px 0 10px;line-height:1.35;
+  background:linear-gradient(120deg,#fff 20%,var(--acc) 60%,var(--acc2));
+  -webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent;
+  animation:glowPulse 4s ease-in-out infinite}
+html[data-theme=light] .hero-t{background:linear-gradient(120deg,#2a0d17 20%,var(--acc) 60%,var(--acc2));
+  -webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent}
+@keyframes glowPulse{0%,100%{filter:drop-shadow(0 0 12px rgba(255,45,85,.25))}50%{filter:drop-shadow(0 0 26px rgba(255,45,85,.55))}}
+.hero-p{font-size:13.5px;color:var(--sub);line-height:2;margin-bottom:18px}
+.hero-btns{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.walletchip{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-top:14px;cursor:pointer}
+.walletchip .sub{font-size:12px}
+.wc-right{display:flex;align-items:center;gap:10px}
+.wc-right b{font-size:15px;white-space:nowrap}
+.feats{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:14px}
+.feat{text-align:center;padding:16px 8px;font-size:12.5px;font-weight:600}
+.cta{margin-top:18px;font-size:16px}
+
+/* ---------- Buy ---------- */
+.tabs{display:flex;gap:6px;margin-bottom:14px}
+.tab{position:relative;overflow:hidden;flex:1;padding:11px 6px;border-radius:14px;font-size:13px;font-weight:700;color:var(--sub);
+  background:var(--card);border:1px solid var(--brd);transition:all .25s;touch-action:manipulation}
+.tab.on{color:#fff;background:linear-gradient(135deg,var(--acc),var(--acc2));box-shadow:0 6px 18px rgba(255,45,85,.4);border-color:transparent}
+.plans{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.plan{display:flex;flex-direction:column;gap:7px;cursor:pointer}
+.plan:active{transform:scale(.97)}
+.plan-name{font-weight:800;font-size:14px}
+.plan-gb{font-size:12.5px;color:var(--sub)}
+.plan-price{font-weight:800;font-size:14.5px;color:var(--acc)}
+html[data-theme=light] .plan-price{color:#d81b45}
+.plan .btn{padding:10px}
+.stepper{display:grid;grid-template-columns:56px 1fr 56px;gap:10px;align-items:center;margin-bottom:14px}
+.stp{height:56px;border-radius:16px;font-size:24px;font-weight:800;background:var(--card2);border:1px solid var(--brd);
+  transition:transform .15s;touch-action:manipulation}
+.stp:active{transform:scale(.92)}
+.gbval{text-align:center}
+.gbval b{font-size:30px;font-weight:800;display:block}
+.gbval span{font-size:11.5px;color:var(--sub)}
+.cprice{font-size:16px;margin-bottom:12px}
+.cprice b{color:var(--acc)}
+
+/* ---------- Wallet ---------- */
+.balcard{text-align:center;padding:24px 16px}
+.balcard .sub{display:block;margin-bottom:6px}
+.big{font-size:26px;font-weight:800;display:block;margin-bottom:14px}
+.cardinfo{margin-top:12px;position:relative;overflow:hidden}
+.cardinfo::before{content:'';position:absolute;inset:0;background:linear-gradient(120deg,rgba(255,45,85,.14),transparent 55%);pointer-events:none}
+.ci-brand{font-size:12px;font-weight:800;color:var(--sub);letter-spacing:2px}
+.ci-num{font-size:19px;font-weight:800;margin:10px 0;direction:ltr;text-align:left;letter-spacing:1px}
+.ci-row{display:flex;justify-content:space-between;font-size:13px;margin:5px 0}
+.tx{margin-bottom:8px}
+.tx-row{display:flex;justify-content:space-between;align-items:center;margin-bottom:3px;gap:8px}
+.pos{color:var(--ok)} .neg{color:var(--bad)}
+html[data-theme=light] .pos{color:#0f9d4a} html[data-theme=light] .neg{color:#d70015}
+
+/* ---------- Forms ---------- */
+.lb{display:block;font-size:12.5px;color:var(--sub);margin:12px 0 6px}
+.inp{width:100%;background:var(--card2);border:1px solid var(--brd);border-radius:14px;padding:12px 14px;
+  font-size:16px;outline:none;transition:border .2s}
+.inp:focus{border-color:var(--acc)}
+textarea.inp{resize:vertical}
+input[type=number]::-webkit-outer-spin-button,input[type=number]::-webkit-inner-spin-button{-webkit-appearance:none;margin:0}
+input[type=number]{-moz-appearance:textfield}
+.pills{display:flex;gap:8px;flex-wrap:wrap}
+.pill{position:relative;overflow:hidden;border-radius:12px;padding:9px 16px;font-size:13px;font-weight:700;
+  background:var(--card);border:1px solid var(--brd);color:var(--sub);transition:all .2s;touch-action:manipulation}
+.pill.on{color:#fff;background:linear-gradient(135deg,var(--acc),var(--acc2));box-shadow:0 5px 14px rgba(255,45,85,.35);border-color:transparent}
+.pillw{display:inline-block}
+.pillw span{display:inline-block;position:relative;overflow:hidden;border-radius:12px;padding:9px 16px;font-size:13px;font-weight:700;
+  background:var(--card);border:1px solid var(--brd);color:var(--sub);transition:all .2s}
+.pillw input{display:none}
+.pillw input:checked+span{color:#fff;background:linear-gradient(135deg,var(--acc),var(--acc2));box-shadow:0 5px 14px rgba(255,45,85,.35)}
+
+/* ---------- Settings ---------- */
+.idcard{display:flex;align-items:center;gap:12px;flex-wrap:wrap;margin-bottom:10px}
+.idcard .logo{width:46px;height:46px;flex:none}
+.idtext{flex:1;min-width:130px}
+.idtext b{display:block;font-size:13px;margin-top:3px;word-break:break-all}
+.row-btns{display:flex;gap:8px}
+.set-row{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:10px;flex-wrap:wrap}
+.linkrow{position:relative;overflow:hidden;display:flex;align-items:center;justify-content:space-between;width:100%;
+  text-align:right;font-size:14.5px;font-weight:700;margin-bottom:10px;cursor:pointer;touch-action:manipulation}
+.linkrow:active{transform:scale(.98)}
+.linkrow span{color:var(--sub)}
+.footer{text-align:center;font-size:11.5px;color:var(--sub);margin-top:26px}
+
+/* ---------- Orders / Admin ---------- */
+.ord{margin-bottom:10px}
+.orow{display:flex;justify-content:space-between;align-items:center;margin-bottom:4px;gap:8px}
+.stx{font-size:11px;font-weight:700;border-radius:9px;padding:3px 9px;white-space:nowrap}
+.stx.pending{background:rgba(255,179,64,.15);color:#ffb340}
+.stx.delivered,.stx.approved{background:rgba(47,208,106,.14);color:var(--ok)}
+.stx.canceled,.stx.rejected{background:rgba(255,69,58,.13);color:var(--bad)}
+html[data-theme=light] .stx.pending{color:#9a6a00}
+html[data-theme=light] .stx.delivered,html[data-theme=light] .stx.approved{color:#0f9d4a}
+html[data-theme=light] .stx.canceled,html[data-theme=light] .stx.rejected{color:#d70015}
+.cfgbox{display:flex;gap:8px;align-items:center;margin-top:8px}
+.cfgbox code{flex:1;background:var(--card2);border-radius:10px;padding:8px 10px;font-size:11px;direction:ltr;text-align:left;
+  overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.cfgsm{display:block;background:var(--card2);border-radius:10px;padding:8px 10px;font-size:11px;direction:ltr;text-align:left;
+  margin-top:6px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.stats{display:grid;grid-template-columns:1fr 1fr 1fr;gap:8px;margin-bottom:6px}
+.stat{text-align:center;padding:14px 6px}
+.stat b{font-size:20px;display:block}
+.admtop{display:flex;justify-content:space-between;align-items:center}
+.rcth{width:64px;height:64px;object-fit:cover;border-radius:12px;margin-top:8px;border:1px solid var(--brd);cursor:pointer}
+.row2{display:flex;gap:8px;margin-top:10px}
+.prow{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px;margin-bottom:8px;align-items:center}
+.prow .inp{padding:9px;font-size:13px}
+
+/* ---------- Bottom nav (gooey) ---------- */
+#nav{position:fixed;bottom:calc(12px + env(safe-area-inset-bottom));left:50%;transform:translateX(-50%);z-index:50;
+  display:flex;gap:4px;padding:7px;border-radius:26px;width:min(94vw,442px);
+  background:var(--glass);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);
+  border:1px solid var(--brd);box-shadow:0 12px 34px rgba(0,0,0,.4)}
+#goo{position:absolute;top:7px;bottom:7px;left:0;width:0;border-radius:18px;
+  background:linear-gradient(135deg,var(--acc),var(--acc2));
+  box-shadow:0 8px 22px rgba(255,45,85,.5),0 2px 10px rgba(255,45,85,.35);
+  opacity:0;will-change:transform;
+  transition:transform .5s cubic-bezier(.34,1.56,.64,1),width .35s cubic-bezier(.22,1,.36,1),opacity .3s}
+.nav-btn{position:relative;z-index:1;overflow:hidden;flex:1;display:flex;flex-direction:column;align-items:center;gap:3px;
+  padding:9px 2px;border-radius:18px;color:var(--sub);font-size:10.5px;font-weight:600;
+  transition:color .25s;touch-action:manipulation}
+.nav-btn svg{width:21px;height:21px}
+.nav-btn.active{color:#fff}
+
+/* ---------- Modals (bottom sheet) ---------- */
+.modal{position:fixed;inset:0;z-index:100;display:none;align-items:flex-end;justify-content:center}
+.modal.open{display:flex}
+.mb{position:absolute;inset:0;background:rgba(4,1,7,.62);opacity:0;transition:opacity .25s}
+.modal.open .mb{opacity:1}
+.mc{position:relative;width:min(94vw,442px);max-height:88vh;overflow-y:auto;
+  background:var(--glass);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);
+  border:1px solid var(--brd);border-radius:26px 26px 0 0;padding:20px;
+  transform:translateY(60px);opacity:0;will-change:transform;
+  transition:transform .38s cubic-bezier(.22,1,.36,1),opacity .25s}
+.modal.open .mc{transform:none;opacity:1}
+body.modal-open{overflow:hidden}
+.mc h3{font-size:17px;font-weight:800;margin-bottom:6px}
+.mch{display:flex;justify-content:space-between;align-items:center;margin-bottom:8px}
+.xbtn{font-size:20px;color:var(--sub);padding:4px 10px}
+.presets{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:12px 0}
+.chip{position:relative;overflow:hidden;border-radius:14px;padding:13px;font-size:14px;font-weight:700;
+  background:var(--card2);border:1px solid var(--brd);transition:transform .15s;touch-action:manipulation}
+.chip:active{transform:scale(.95)}
+.chip.on{background:linear-gradient(135deg,var(--acc),var(--acc2));color:#fff;border-color:transparent}
+.rcprev{display:none;width:100%;max-height:200px;object-fit:contain;border-radius:14px;margin-top:10px;border:1px solid var(--brd)}
+.view-img{width:100%;border-radius:16px;margin:12px 0;border:1px solid var(--brd)}
+.buyrow{display:flex;justify-content:space-between;margin:5px 0;font-size:14px}
+.buysum{background:var(--card2);border-radius:14px;padding:12px 14px;margin:12px 0}
+.suclink{width:100%;background:var(--card2);border:1px solid var(--brd);border-radius:12px;padding:11px;
+  font-size:11px;direction:ltr;text-align:left;color:var(--txt);margin:12px 0;resize:none}
+
+#toast{position:fixed;bottom:96px;left:50%;transform:translate(-50%,16px);z-index:200;
+  background:var(--glass);backdrop-filter:blur(10px);border:1px solid var(--brd);
+  color:var(--txt);padding:11px 20px;border-radius:16px;font-size:13.5px;font-weight:600;
+  opacity:0;pointer-events:none;transition:opacity .3s,transform .3s;max-width:88vw;text-align:center}
+#toast.show{opacity:1;transform:translate(-50%,0)}
+.copyable{cursor:pointer;border-bottom:1px dashed var(--brd)}
+</style>
+</head>
+<body>
+
+<div id="splash"><div class="slogo en">TM</div></div>
+
+<header id="top">
+  <div class="logo en">TM</div>
+  <div>
+    <div class="hname en" id="brandTitle">TM NETWORK</div>
+    <div class="hsub">اشتراک پرسرعت، تحویل آنی</div>
+  </div>
+</header>
+
+<main id="app">
+
+<!-- ============ HOME ============ -->
+<section class="screen active" id="scr-home">
+  <div class="card status"><span class="dot" id="serverDot"></span><span id="serverStatus">در حال بررسی وضعیت سرویس…</span></div>
+  <div class="card hero">
+    <div class="hero-eyebrow">اشتراک نامحدود</div>
+    <h1 class="hero-t">اینترنت آزاد</h1>
+    <p class="hero-p">سرورهای پرسرعت فول‌تانل — بدون قطعی، بدون محدودیت، با تحویل آنی</p>
+    <div class="hero-btns">
+      <button class="btn" data-nav="buy">خرید اشتراک</button>
+      <button class="btn ghost" data-nav="reseller">درخواست نمایندگی</button>
+    </div>
+  </div>
+  <div class="card walletchip" id="homeWallet">
+    <span class="sub">موجودی کیف پول (برای شارژ لمس کنید)</span>
+    <div class="wc-right">
+      <b id="homeBal" class="copyable" data-copy="0">۰ ریال</b>
+      <button class="mini acc" id="btnHomeCharge">شارژ</button>
+    </div>
+  </div>
+  <div class="feats">
+    <div class="card feat">سرعت پرآستانه</div>
+    <div class="card feat">فول تانل واقعی</div>
+    <div class="card feat">پشتیبانی ۲۴/۷</div>
+    <div class="card feat">تحویل آنی</div>
+  </div>
+  <button class="btn cta" data-nav="buy">خرید اشتراک</button>
+</section>
+
+<!-- ============ BUY ============ -->
+<section class="screen" id="scr-buy">
+  <h2 class="pt">خرید اشتراک</h2>
+  <div class="tabs">
+    <button class="tab on" data-tab="normal">پلن‌های عادی</button>
+    <button class="tab" data-tab="full">فول تانل</button>
+    <button class="tab" data-tab="custom">حجم دلخواه</button>
+  </div>
+  <div id="plansGrid" class="plans"><p class="hint">در حال بارگذاری پلن‌ها…</p></div>
+  <div id="customBox" class="card" style="display:none">
+    <div class="stepper">
+      <button class="stp" id="gbMinus" type="button">−</button>
+      <div class="gbval"><b id="gbVal">۱۰</b><span>گیگابایت</span></div>
+      <button class="stp" id="gbPlus" type="button">+</button>
+    </div>
+    <div class="cprice">قیمت: <b id="customPrice" class="copyable" data-copy="0">۰ ریال</b></div>
+    <button class="btn" id="customBuy" type="button">خرید حجم دلخواه</button>
+    <p class="hint" id="customHint"></p>
+  </div>
+</section>
+
+<!-- ============ WALLET ============ -->
+<section class="screen" id="scr-wallet">
+  <h2 class="pt">کیف پول</h2>
+  <div class="card balcard">
+    <span class="sub">موجودی شما</span>
+    <b class="big copyable" id="walBal" data-copy="0">۰ ریال</b>
+    <button class="btn" id="btnTop" type="button">افزایش موجودی</button>
+  </div>
+  <div class="card cardinfo">
+    <div class="ci-brand en" id="ciBrand">TM NETWORK</div>
+    <div class="ci-num en copyable" id="walCardNumber" data-copy="">---- ---- ---- ----</div>
+    <div class="ci-row"><span class="sub">دارنده کارت</span><b id="walCardHolder">—</b></div>
+    <div class="ci-row"><span class="sub">بانک</span><b id="walCardBank">—</b></div>
+    <button class="btn ghost" id="btnCopyCard" type="button" style="margin-top:12px">کپی شماره کارت</button>
+  </div>
+  <h3 class="st">تراکنش‌های اخیر</h3>
+  <div id="txList"><p class="hint">در حال بارگذاری…</p></div>
+</section>
+
+<!-- ============ RESELLER ============ -->
+<section class="screen" id="scr-reseller">
+  <h2 class="pt">درخواست نمایندگی</h2>
+  <div class="card">
+    <div style="font-weight:800;margin-bottom:6px">نمایندگی <span class="en" id="rsBrand">TM NETWORK</span></div>
+    <p class="sub" style="font-size:12.5px;line-height:2">پنل اختصاصی، قیمت عمده و پشتیبانی مستقیم. فرم زیر را پر کنید تا شرایط نمایندگی برایتان ارسال شود.</p>
+    <label class="lb">حجم مورد نیاز (گیگابایت)</label>
+    <input class="inp" id="rsGb" type="number" inputmode="numeric" min="1">
+    <label class="lb">دوره همکاری</label>
+    <div class="pills">
+      <label class="pillw"><input type="radio" name="rsP" value="۱ ماه" checked><span>۱ ماه</span></label>
+      <label class="pillw"><input type="radio" name="rsP" value="۳ ماه"><span>۳ ماه</span></label>
+      <label class="pillw"><input type="radio" name="rsP" value="۶ ماه"><span>۶ ماه</span></label>
+      <label class="pillw"><input type="radio" name="rsP" value="۱۲ ماه"><span>۱۲ ماه</span></label>
+    </div>
+    <label class="lb">بودجه (ریال)</label>
+    <input class="inp" id="rsBudget" type="number" inputmode="numeric">
+    <label class="lb">آی‌دی تلگرام شما</label>
+    <input class="inp" id="rsTg" placeholder="@username">
+    <label class="lb">توضیحات (اختیاری)</label>
+    <textarea class="inp" id="rsNotes" rows="3"></textarea>
+    <button class="btn" id="rsSubmit" type="button" style="margin-top:16px">ارسال درخواست</button>
+  </div>
+</section>
+
+<!-- ============ SETTINGS ============ -->
+<section class="screen" id="scr-settings">
+  <h2 class="pt">تنظیمات</h2>
+  <div class="card idcard">
+    <div class="logo en">TM</div>
+    <div class="idtext">
+      <span class="sub sm">شناسه شما (برای شارژ و پیگیری)</span>
+      <b class="en" id="setId">—</b>
+    </div>
+    <div class="row-btns">
+      <button class="mini" id="idCopy" type="button">کپی</button>
+      <button class="mini" id="idEdit" type="button">ویرایش</button>
+      <button class="mini" id="btnTelegramLink" type="button">اتصال تلگرام</button>
+    </div>
+  </div>
+  <div class="card set-row">
+    <span style="font-size:14px;font-weight:700">نمایش</span>
+    <div class="pills">
+      <button class="pill" id="thDay" type="button">روز</button>
+      <button class="pill" id="thNight" type="button">شب</button>
+    </div>
+  </div>
+  <button class="card linkrow" id="btnSupport" type="button">پشتیبانی تلگرام <span>›</span></button>
+  <button class="card linkrow" id="btnAdmin" type="button">ورود مدیر <span>›</span></button>
+  <button class="card linkrow" data-nav="orders" type="button">سفارش‌های من <span>›</span></button>
+  <div class="footer"><span class="en">TM NETWORK</span> • نسخه ۱٫۰</div>
+</section>
+
+<!-- ============ MY ORDERS ============ -->
+<section class="screen" id="scr-orders">
+  <h2 class="pt">سفارش‌های من</h2>
+  <div id="myOrders"><p class="hint">در حال بارگذاری…</p></div>
+  <button class="btn ghost" data-nav="settings" type="button" style="margin-top:14px">بازگشت</button>
+</section>
+
+<!-- ============ ADMIN ============ -->
+<section class="screen" id="scr-admin">
+  <div class="admtop"><h2 class="pt" style="margin:8px 0">پنل مدیریت</h2><button class="mini bad" id="adLogout" type="button">خروج</button></div>
+  <div class="stats">
+    <div class="card stat"><b id="adStatPend">۰</b><span class="sub sm">رسید در انتظار</span></div>
+    <div class="card stat"><b id="adStatOrders">۰</b><span class="sub sm">سفارش‌ها</span></div>
+    <div class="card stat"><b id="adStatUsers">۰</b><span class="sub sm">کاربران</span></div>
+  </div>
+  <h3 class="st">رسیدهای شارژ</h3>
+  <div id="adReceipts"><p class="hint">در حال بارگذاری…</p></div>
+  <h3 class="st">سفارش‌ها</h3>
+  <div id="adOrders"><p class="hint">در حال بارگذاری…</p></div>
+  <h3 class="st">مدیریت پلن‌ها (قیمت به ریال)</h3>
+  <div id="adPlans"></div>
+  <div class="row2">
+    <button class="btn ghost" id="adAddPlan" type="button">افزودن پلن</button>
+    <button class="btn" id="adSavePlans" type="button">ذخیره پلن‌ها</button>
+  </div>
+  <h3 class="st">درخواست‌های نمایندگی</h3>
+  <div id="adResellers"><p class="hint">در حال بارگذاری…</p></div>
+</section>
+
+</main>
+
+<!-- ============ NAV ============ -->
+<nav id="nav">
+  <span id="goo"></span>
+  <button class="nav-btn active" data-nav="home" type="button"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 10.5 12 3l9 7.5"/><path d="M5 9.5V21h14V9.5"/></svg><span>خانه</span></button>
+  <button class="nav-btn" data-nav="buy" type="button"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="9" cy="20" r="1.4"/><circle cx="17" cy="20" r="1.4"/><path d="M3 4h2l2.3 11.5h11.2L21 8H6"/></svg><span>خرید</span></button>
+  <button class="nav-btn" data-nav="wallet" type="button"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="6" width="18" height="13" rx="3.5"/><path d="M3 10h18"/><circle cx="16.5" cy="14.5" r="1.3" fill="currentColor" stroke="none"/></svg><span>کیف پول</span></button>
+  <button class="nav-btn" data-nav="reseller" type="button"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="9" cy="8" r="3.2"/><path d="M3 20c0-3.3 2.7-5 6-5s6 1.7 6 5"/><path d="M16 4.9a3.2 3.2 0 0 1 0 6.2"/><path d="M17.6 15.5c2 .7 3.4 2.2 3.4 4.5"/></svg><span>نمایندگی</span></button>
+  <button class="nav-btn" data-nav="settings" type="button"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"/><path d="M12 2.8v2.4M12 18.8v2.4M4.9 4.9l1.7 1.7M17.4 17.4l1.7 1.7M2.8 12h2.4M18.8 12h2.4M4.9 19.1l1.7-1.7M17.4 6.6l1.7-1.7"/></svg><span>تنظیمات</span></button>
+</nav>
+
+<!-- ============ MODALS ============ -->
+<div class="modal" id="mBuy">
+  <div class="mb" data-close></div>
+  <div class="mc">
+    <div class="mch"><h3>تأیید خرید</h3><button class="xbtn" data-close type="button">✕</button></div>
+    <div class="buysum">
+      <div class="buyrow"><span class="sub">پلن</span><b id="buyName"></b></div>
+      <div class="buyrow"><span class="sub">حجم</span><b id="buyGb"></b></div>
+      <div class="buyrow"><span class="sub">قیمت</span><b id="buyPrice" class="copyable"></b></div>
+      <div class="buyrow"><span class="sub">موجودی کیف پول</span><b id="buyBal"></b></div>
+    </div>
+    <button class="btn" id="payWallet" type="button" style="margin-bottom:10px">پرداخت با کیف پول</button>
+    <button class="btn ghost" id="payCard" type="button">پرداخت کارت به کارت</button>
+  </div>
+</div>
+
+<div class="modal" id="mCharge">
+  <div class="mb" data-close></div>
+  <div class="mc">
+    <div class="mch"><h3>افزایش موجودی</h3><button class="xbtn" data-close type="button">✕</button></div>
+    <div id="chStep1">
+      <p class="sub" style="font-size:13px">مبلغ شارژ را انتخاب کنید (ریال):</p>
+      <div class="presets">
+        <button class="chip" data-amt="500000" type="button">۵۰۰ هزار</button>
+        <button class="chip" data-amt="1000000" type="button">۱ میلیون</button>
+        <button class="chip" data-amt="2000000" type="button">۲ میلیون</button>
+        <button class="chip" data-amt="5000000" type="button">۵ میلیون</button>
+      </div>
+      <label class="lb">یا مبلغ دلخواه (ریال)</label>
+      <input class="inp" id="chargeAmt" type="number" inputmode="numeric">
+      <button class="btn" id="chNext" type="button" style="margin-top:14px">ادامه و پرداخت</button>
+    </div>
+    <div id="chStep2" style="display:none">
+      <p style="font-size:13.5px;margin-bottom:10px">مبلغ <b id="chAmtLbl"></b> را به کارت زیر واریز کنید:</p>
+      <div class="card cardinfo">
+        <div class="ci-brand en" id="ciBrand2">TM NETWORK</div>
+        <div class="ci-num en" id="chCardNumber">---- ---- ---- ----</div>
+        <div class="ci-row"><span class="sub">دارنده کارت</span><b id="chCardHolder">—</b></div>
+        <button class="btn ghost" id="btnCopyCard2" type="button" style="margin-top:10px">کپی شماره کارت</button>
+      </div>
+      <label class="lb">تصویر رسید واریز</label>
+      <button class="btn ghost" id="rcPick" type="button">انتخاب عکس رسید</button>
+      <input type="file" id="rcFile" accept="image/*" style="display:none">
+      <img id="rcPrev" class="rcprev" alt="رسید">
+      <button class="btn" id="rcSubmit" type="button" style="margin-top:14px">ثبت رسید و ارسال</button>
+      <button class="btn ghost" id="chBack" type="button" style="margin-top:10px">بازگشت و تغییر مبلغ</button>
+    </div>
+  </div>
+</div>
+
+<div class="modal" id="mLogin">
+  <div class="mb" data-close></div>
+  <div class="mc">
+    <div class="mch"><h3>ورود مدیر</h3><button class="xbtn" data-close type="button">✕</button></div>
+    <p class="sub" style="font-size:13px;margin-bottom:12px">رمز عبور مدیریت را وارد کنید.</p>
+    <input class="inp" id="loginPass" type="password">
+    <button class="btn" id="loginBtn" type="button" style="margin-top:14px">ورود</button>
+  </div>
+</div>
+
+<div class="modal" id="mSuccess">
+  <div class="mb" data-close></div>
+  <div class="mc">
+    <div class="mch"><h3 id="sucTitle">خرید موفق</h3><button class="xbtn" data-close type="button">✕</button></div>
+    <p id="sucBody" style="font-size:13.5px;line-height:2.1"></p>
+    <div id="sucBox" style="display:none">
+      <textarea class="suclink" id="sucLink" rows="3" readonly></textarea>
+      <button class="btn ghost" id="sucCopy" type="button">کپی</button>
+    </div>
+    <button class="btn" id="sucOk" type="button" style="margin-top:10px">متوجه شدم</button>
+  </div>
+</div>
+
+<div class="modal" id="mInput">
+  <div class="mb" data-close></div>
+  <div class="mc">
+    <div class="mch"><h3 id="inTitle"></h3><button class="xbtn" data-close type="button">✕</button></div>
+    <input class="inp" id="inField" dir="ltr">
+    <button class="btn" id="inOk" type="button" style="margin-top:14px">تأیید</button>
+  </div>
+</div>
+
+<div class="modal" id="mView">
+  <div class="mb" data-close></div>
+  <div class="mc">
+    <div class="mch"><h3>رسید</h3><button class="xbtn" data-close type="button">✕</button></div>
+    <img class="view-img" id="viewImg" alt="">
+    <button class="btn" data-close type="button">بستن</button>
+  </div>
+</div>
+
+<div id="toast"></div>
+
+<script>
+(function(){
+'use strict';
+var $=function(s){return document.querySelector(s)};
+var $$=function(s){return Array.prototype.slice.call(document.querySelectorAll(s))};
+var FA='۰۱۲۳۴۵۶۷۸۹';
+function fa(s){return String(s).replace(/\d/g,function(d){return FA[+d]})}
+function fnum(n){return fa(Math.round(Number(n)||0).toLocaleString('en-US'))}
+function fmt(n){return fnum(n)+' ریال'}
+function esc(s){return String(s==null?'':s).replace(/[&<>"']/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]})}
+function fdate(s){
+  if(!s)return '—';
+  var str=String(s);
+  if(str.length===19&&str.charAt(4)==='-')str=str.replace(' ','T')+'Z';
+  var d=new Date(str);
+  if(isNaN(d))return '—';
+  try{return d.toLocaleDateString('fa-IR')+' — '+d.toLocaleTimeString('fa-IR',{hour:'2-digit',minute:'2-digit'})}catch(e){return '—'}}
+var store={
+  get:function(k,d){try{var v=localStorage.getItem('tm_'+k);return v==null?d:JSON.parse(v)}catch(e){return d}},
+  set:function(k,v){try{localStorage.setItem('tm_'+k,JSON.stringify(v))}catch(e){}}
+};
+var uid='';
+
+/* وضعیت برنامه — هیچ حالت دمویی وجود ندارد */
+var S={
+  plans:[],volume:{price_per_gb:110000,min_gb:10,step:5,max:200},
+  card:{number:'---- ---- ---- ----',holder:'—',bank:'—'},
+  support:'',brand:'TM NETWORK',
+  admin:false,token:'',tab:'normal',buyPlan:null,chargeAmt:0,
+  balance:0,orders:[],txs:[]
+};
+try{var st=sessionStorage.getItem('tm_admin');if(st){S.token=st;S.admin=true}}catch(e){}
+var ST={pending:'در انتظار',delivered:'تحویل شده',canceled:'لغو شده'};
+var RS={pending:'در انتظار',approved:'تأیید شده',rejected:'رد شده'};
+var RS2={new:'جدید',contacted:'در تماس',done:'انجام شد'};
+
+/* ---------- API (مستقیم به Cloudflare) ---------- */
+function api(path,opt){
+  opt=opt||{};
+  var headers={};
+  if(opt.body)headers['Content-Type']='application/json';
+  if(opt.auth&&S.token)headers['X-Admin-Token']=S.token;
+  return fetch('/api/'+path,{
+    method:opt.method||(opt.body?'POST':'GET'),
+    headers:headers,
+    body:opt.body?JSON.stringify(opt.body):undefined,
+    cache:'no-store'
+  }).then(function(r){
+    return r.text().then(function(txt){
+      var d;
+      try{d=JSON.parse(txt)}catch(e){throw new Error('bad_response')}
+      if(!r.ok||!d||d.ok===false){
+        var err=new Error((d&&d.error)||('http_'+r.status));
+        err.status=r.status;throw err;
+      }
+      return d;
+    });
+  });
+}
+
+/* ---------- Toast / Copy / Ripple ---------- */
+var tT=null;
+function toast(m){var el=$('#toast');el.textContent=m;el.classList.add('show');clearTimeout(tT);tT=setTimeout(function(){el.classList.remove('show')},2800)}
+function copyText(t){t=String(t).trim();
+  function fb(){var x=document.createElement('textarea');x.value=t;document.body.appendChild(x);x.select();
+    try{document.execCommand('copy')}catch(e){}x.remove();toast('کپی شد')}
+  if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(t).then(function(){toast('کپی شد')},fb)}else fb()}
+document.addEventListener('pointerdown',function(e){
+  var b=e.target.closest('.btn,.nav-btn,.tab,.chip,.mini,.pill,.stp,.linkrow,.pillw span');if(!b)return;
+  var r=b.getBoundingClientRect(),d=Math.max(r.width,r.height);
+  var s=document.createElement('span');s.className='ripple';s.style.width=s.style.height=d+'px';
+  s.style.left=(e.clientX-r.left-d/2)+'px';s.style.top=(e.clientY-r.top-d/2)+'px';
+  b.appendChild(s);setTimeout(function(){s.remove()},600)});
+
+/* ---------- Modals ---------- */
+function openModal(sel){$(sel).classList.add('open');document.body.classList.add('modal-open')}
+function closeModal(sel){$(sel).classList.remove('open');if(!$$('.modal.open').length)document.body.classList.remove('modal-open')}
+document.addEventListener('click',function(e){var c=e.target.closest('[data-close]');if(c){var m=c.closest('.modal');if(m)closeModal('#'+m.id)}});
+var inCb=null;
+function mInput(title,ph,cb){
+  $('#inTitle').textContent=title;
+  var f=$('#inField');f.value='';f.placeholder=ph||'';
+  inCb=cb;openModal('#mInput');
+  setTimeout(function(){f.focus()},350);
+}
+$('#inOk').addEventListener('click',function(){
+  var v=$('#inField').value.trim();if(!v)return;
+  closeModal('#mInput');if(inCb)inCb(v);
+});
+
+/* ---------- Theme ---------- */
+var themeMeta=document.getElementById('themeMeta');
+function setTheme(t){
+  document.documentElement.dataset.theme=t;store.set('theme',t);
+  if(themeMeta)themeMeta.setAttribute('content',t==='light'?'#fff6f7':'#08030b');
+  $('#thDay').classList.toggle('on',t==='light');
+  $('#thNight').classList.toggle('on',t==='dark');
+}
+
+/* ---------- Navigation + goo ---------- */
+function moveGoo(){
+  var nav=$('#nav'),goo=$('#goo'),act=nav.querySelector('.nav-btn.active');
+  if(!act){goo.style.opacity='0';return}
+  var nr=nav.getBoundingClientRect(),ar=act.getBoundingClientRect();
+  goo.style.opacity='1';
+  goo.style.width=ar.width+'px';
+  goo.style.transform='translateX('+(ar.left-nr.left)+'px)';
+}
+function go(name){
+  if(name==='admin'&&!S.admin)name='settings';
+  $$('.screen').forEach(function(s){s.classList.toggle('active',s.id==='scr-'+name)});
+  $$('.nav-btn').forEach(function(b){b.classList.toggle('active',b.dataset.nav===name)});
+  moveGoo();
+  window.scrollTo(0,0);
+  if(name==='home')refreshUser();
+  if(name==='wallet')renderWallet();
+  if(name==='orders')renderOrders();
+  if(name==='admin')renderAdmin();
+}
+document.addEventListener('click',function(e){var t=e.target.closest('[data-nav]');if(t)go(t.dataset.nav)});
+window.addEventListener('resize',moveGoo);
+
+/* ---------- Boot: اتصال مستقیم، بدون دمو ---------- */
+var bootN=0;
+function boot(){
+  api('session').then(function(session){
+    uid=session.user_id;
+    $('#setId').textContent=uid;
+    $('#idEdit').style.display='none';
+    return api('config');
+  }).then(applyConfig,function(){
+    bootN++;
+    if(bootN===1)toast('در حال اتصال به سرور…');
+    setTimeout(boot,bootN<5?2000:8000);
+  });
+}
+function applyConfig(c){
+  var wasRetry=bootN>0;bootN=0;
+  S.plans=c.plans||[];
+  S.volume=c.volume||S.volume;
+  S.card=c.card||S.card;
+  S.support=c.support_id||'';
+  S.brand=c.brand||S.brand;
+  $('#brandTitle').textContent=S.brand;
+  $('#ciBrand').textContent=S.brand;
+  $('#ciBrand2').textContent=S.brand;
+  $('#rsBrand').textContent=S.brand;
+  $('#setId').textContent=uid;
+  api('health').then(function(h){
+    $('#serverStatus').textContent=h.database==='connected'?'سایت و پایگاه داده متصل‌اند':'اتصال پایگاه داده برقرار نیست';
+    $('#serverDot').classList.toggle('off',h.database!=='connected');
+  },function(){
+    $('#serverStatus').textContent='اتصال به سرور برقرار نیست';
+    $('#serverDot').classList.add('off');
+  });
+  renderPlans();
+  refreshUser();
+  if(wasRetry)toast('اتصال به سرور برقرار شد');
+}
+
+/* ---------- Plans / Buy ---------- */
+var gb=10;
+function renderPlans(){
+  var custom=S.tab==='custom';
+  $('#customBox').style.display=custom?'block':'none';
+  $('#plansGrid').style.display=custom?'none':'grid';
+  if(!custom){
+    var list=S.plans.filter(function(p){return S.tab==='normal'?p.type!=='fulltunnel':p.type==='fulltunnel'});
+    $('#plansGrid').innerHTML=list.length?list.map(function(p){
+      return '<div class="card plan" data-plan="'+esc(p.id)+'">'+
+        '<div class="plan-name">'+esc(p.name)+'</div>'+
+        '<div class="plan-gb">'+fa(p.gb)+' گیگابایت</div>'+
+        '<div class="plan-price copyable" data-copy="'+(p.price||0)+'">'+fmt(p.price)+'</div>'+
+        '<button class="btn" type="button">خرید</button></div>';
+    }).join(''):'<p class="hint" style="grid-column:1/-1">پلنی تعریف نشده است؛ مدیر می‌تواند از پنل مدیریت پلن اضافه کند.</p>';
+  }
+  updateCustom();
+}
+function updateCustom(){
+  var v=S.volume;
+  gb=Math.min(Math.max(gb,v.min_gb||10),v.max||200);
+  $('#gbVal').textContent=fa(gb);
+  var price=gb*(v.price_per_gb||110000);
+  var cp=$('#customPrice');cp.textContent=fmt(price);cp.dataset.copy=price;
+  $('#customHint').textContent='هر گیگابایت فول‌تانل: '+fmt(v.price_per_gb)+' — حداقل '+fa(v.min_gb)+' گیگ';
+}
+$$('.tab').forEach(function(t){
+  t.addEventListener('click',function(){
+    S.tab=t.dataset.tab;
+    $$('.tab').forEach(function(x){x.classList.toggle('on',x===t)});
+    renderPlans();
+  });
+});
+$('#gbMinus').addEventListener('click',function(){gb-=(S.volume.step||5);updateCustom()});
+$('#gbPlus').addEventListener('click',function(){gb+=(S.volume.step||5);updateCustom()});
+$('#plansGrid').addEventListener('click',function(e){
+  var el=e.target.closest('[data-plan]');if(!el)return;
+  var p=S.plans.filter(function(x){return String(x.id)===String(el.dataset.plan)})[0];
+  if(p)openBuy(p);
+});
+$('#customBuy').addEventListener('click',function(){
+  openBuy({id:'custom',name:'حجم دلخواه ('+fa(gb)+' گیگ)',type:'fulltunnel',gb:gb,
+    price:gb*(S.volume.price_per_gb||110000)});
+});
+function openBuy(p){
+  S.buyPlan=p;
+  $('#buyName').textContent=p.name;
+  $('#buyGb').textContent=fa(p.gb)+' گیگابایت'+(p.type==='fulltunnel'?' • فول تانل':'');
+  var bp=$('#buyPrice');bp.textContent=fmt(p.price);bp.dataset.copy=p.price;
+  $('#buyBal').textContent=fmt(S.balance);
+  $('#payWallet').classList.toggle('disabled',S.balance<Number(p.price));
+  openModal('#mBuy');
+}
+function successModal(title,body,link){
+  $('#sucTitle').textContent=title;
+  $('#sucBody').innerHTML=body;
+  if(link){$('#sucLink').value=link;$('#sucBox').style.display='block'}
+  else{$('#sucBox').style.display='none'}
+  openModal('#mSuccess');
+}
+$('#sucCopy').addEventListener('click',function(){copyText($('#sucLink').value)});
+$('#sucOk').addEventListener('click',function(){closeModal('#mSuccess')});
+$('#payWallet').addEventListener('click',function(){
+  var p=S.buyPlan;
+  api('order',{body:{plan_id:p.id,gb:p.gb,pay_with_wallet:true}})
+  .then(function(r){
+    closeModal('#mBuy');
+    var o=r.order;
+    if(o&&o.config_link)successModal('خرید موفق','اطلاعات اتصال شما آماده است:',o.config_link);
+    else successModal('سفارش ثبت شد','سفارش <b>#'+fa(o.id)+'</b> ثبت و مبلغ از کیف پول کسر شد. اشتراک شما پس از فعال‌سازی در «سفارش‌های من» قرار می‌گیرد.');
+    refreshUser();
+  },function(e){
+    toast(e&&e.message==='insufficient_balance'?'موجودی کیف پول کافی نیست':'خطا در ثبت سفارش؛ دوباره تلاش کنید');
+  });
+});
+$('#payCard').addEventListener('click',function(){
+  var p=S.buyPlan;
+  api('order',{body:{plan_id:p.id,gb:p.gb,pay_with_wallet:false}})
+  .then(function(r){
+    closeModal('#mBuy');
+    successModal('سفارش ثبت شد','سفارش <b>#'+fa(r.order.id)+'</b> ثبت شد. مبلغ <b class="copyable" data-copy="'+p.price+'">'+fmt(p.price)+'</b> را به کارت <b class="copyable" data-copy="'+S.card.number+'">'+esc(S.card.number)+'</b> واریز کنید؛ پس از بررسی و تأیید پرداخت توسط مدیر، اشتراک به‌صورت خودکار ساخته و در «سفارش‌های من» قرار می‌گیرد.');
+  },function(){toast('خطا در ثبت سفارش؛ دوباره تلاش کنید')});
+});
+
+/* ---------- Wallet ---------- */
+function refreshUser(){
+  return api('user/me').then(function(u){
+    S.balance=u.balance||0;S.orders=u.orders||[];S.txs=u.transactions||[];paintBal();
+  },function(){paintBal()});
+}
+function paintBal(){
+  var hb=$('#homeBal'),wb=$('#walBal');
+  hb.textContent=fmt(S.balance);hb.dataset.copy=S.balance;
+  wb.textContent=fmt(S.balance);wb.dataset.copy=S.balance;
+}
+function renderWallet(){
+  refreshUser().then(function(){
+    var num=$('#walCardNumber');
+    num.textContent=S.card.number;num.dataset.copy=S.card.number;
+    $('#walCardHolder').textContent=S.card.holder;
+    $('#walCardBank').textContent=S.card.bank;
+    var txs=(S.txs||[]).slice(0,20);
+    $('#txList').innerHTML=txs.length?txs.map(function(t){
+      return '<div class="card tx">'+
+        '<div class="tx-row"><b class="'+(t.amount<0?'neg':'pos')+'">'+(t.amount<0?'− ':'')+fmt(Math.abs(t.amount))+'</b>'+
+        '<span class="sub sm">'+esc(t.note||'')+'</span></div>'+
+        '<span class="sub sm">'+fdate(t.created_at)+'</span></div>';
+    }).join(''):'<p class="hint">تراکنشی ثبت نشده است.</p>';
+  });
+}
+$('#homeWallet').addEventListener('click',openCharge);
+$('#btnHomeCharge').addEventListener('click',function(e){e.stopPropagation();openCharge()});
+$('#btnTop').addEventListener('click',openCharge);
+$('#btnCopyCard').addEventListener('click',function(){copyText(S.card.number)});
+$('#btnCopyCard2').addEventListener('click',function(){copyText(S.card.number)});
+
+/* ---------- Charge flow ---------- */
+var rcImg='';
+function openCharge(){
+  S.chargeAmt=0;rcImg='';$('#chargeAmt').value='';$('#rcFile').value='';
+  var img=$('#rcPrev');img.style.display='none';img.removeAttribute('src');
+  $$('#chStep1 .chip').forEach(function(c){c.classList.remove('on')});
+  chStep(1);openModal('#mCharge');
+}
+function chStep(n){
+  $('#chStep1').style.display=n===1?'block':'none';
+  $('#chStep2').style.display=n===2?'block':'none';
+}
+$$('#chStep1 .chip').forEach(function(c){
+  c.addEventListener('click',function(){
+    $$('#chStep1 .chip').forEach(function(x){x.classList.remove('on')});
+    c.classList.add('on');
+    $('#chargeAmt').value=c.dataset.amt;
+  });
+});
+$('#chNext').addEventListener('click',function(){
+  var amt=parseInt($('#chargeAmt').value,10)||0;
+  if(amt<10000)return toast('مبلغ را وارد کنید (حداقل ۱۰,۰۰۰ ریال)');
+  S.chargeAmt=amt;
+  $('#chAmtLbl').textContent=fmt(amt);
+  $('#chCardNumber').textContent=S.card.number;
+  $('#chCardHolder').textContent=S.card.holder;
+  chStep(2);
+});
+$('#chBack').addEventListener('click',function(){chStep(1)});
+$('#rcPick').addEventListener('click',function(){$('#rcFile').click()});
+function compressImage(file,cb){
+  var r=new FileReader();
+  r.onload=function(){
+    var img=new Image();
+    img.onload=function(){
+      var MAX=900,k=Math.min(1,MAX/Math.max(img.width,img.height));
+      var cv=document.createElement('canvas');
+      cv.width=Math.max(1,Math.round(img.width*k));
+      cv.height=Math.max(1,Math.round(img.height*k));
+      cv.getContext('2d').drawImage(img,0,0,cv.width,cv.height);
+      try{cb(cv.toDataURL('image/jpeg',.8))}catch(e){cb(r.result)}
+    };
+    img.onerror=function(){cb(r.result)};
+    img.src=r.result;
+  };
+  r.readAsDataURL(file);
+}
+$('#rcFile').addEventListener('change',function(){
+  var f=this.files&&this.files[0];if(!f)return;
+  compressImage(f,function(data){
+    rcImg=data;
+    var img=$('#rcPrev');img.src=data;img.style.display='block';
+  });
+});
+$('#rcSubmit').addEventListener('click',function(){
+  var amt=S.chargeAmt;
+  if(!amt)return toast('مبلغ نامعتبر است');
+  api('charge',{body:{chat_id:uid,amount:amt,receipt:rcImg||undefined,note:''}})
+  .then(function(){
+    closeModal('#mCharge');
+    toast('رسید ارسال شد؛ پس از تأیید مدیر، موجودی افزایش می‌یابد');
+  },function(){toast('خطا در ارسال رسید؛ دوباره تلاش کنید')});
+});
+
+/* ---------- My orders ---------- */
+function renderOrders(){
+  refreshUser().then(function(){
+    var l=S.orders||[];
+    $('#myOrders').innerHTML=l.length?l.map(function(o){
+      return '<div class="card ord">'+
+        '<div class="orow"><b>#'+fa(o.id)+' '+esc(o.plan_name)+'</b><span class="stx '+esc(o.status)+'">'+(ST[o.status]||esc(o.status))+'</span></div>'+
+        '<div class="sub sm">'+(o.type==='fulltunnel'?'فول تانل':'عادی')+' • '+fa(o.gb)+' گیگ • <span class="copyable" data-copy="'+(o.price||0)+'">'+fmt(o.price)+'</span></div>'+
+        (o.config_link?'<div class="cfgbox"><code>'+esc(o.config_link)+'</code><button class="mini" data-cfg="'+encodeURIComponent(o.config_link)+'" type="button">کپی</button></div>':'')+
+        '</div>';
+    }).join(''):'<p class="hint">سفارشی ثبت نشده است.</p>';
+  });
+}
+document.addEventListener('click',function(e){
+  var b=e.target.closest('[data-cfg]');if(b)copyText(decodeURIComponent(b.dataset.cfg));
+});
+
+/* ---------- Reseller ---------- */
+$('#rsSubmit').addEventListener('click',function(){
+  var tg=$('#rsTg').value.trim();
+  if(!tg)return toast('آی‌دی تلگرام را وارد کنید');
+  var gbv=parseInt($('#rsGb').value,10)||0,bud=parseInt($('#rsBudget').value,10)||0;
+  var per=(document.querySelector('input[name=rsP]:checked')||{}).value||'';
+  var notes=$('#rsNotes').value.trim();
+  api('reseller',{body:{telegram:tg,gb:gbv,period:per,budget:bud,notes:notes}})
+  .then(function(){
+    $('#rsTg').value='';$('#rsGb').value='';$('#rsBudget').value='';$('#rsNotes').value='';
+    toast('درخواست شما ثبت شد');
+  },function(){toast('خطا در ثبت درخواست؛ دوباره تلاش کنید')});
+});
+
+/* ---------- Settings ---------- */
+$('#thDay').addEventListener('click',function(){setTheme('light')});
+$('#thNight').addEventListener('click',function(){setTheme('dark')});
+$('#idCopy').addEventListener('click',function(){copyText(uid)});
+$('#btnTelegramLink').addEventListener('click',function(){
+  api('telegram/link',{method:'POST'}).then(function(r){window.open(r.url,'_blank','noopener,noreferrer')},function(){toast('اتصال تلگرام در سرور تنظیم نشده است')});
+});
+$('#idEdit').addEventListener('click',function(){
+  toast('شناسه حساب توسط سرور مدیریت می‌شود و قابل ویرایش نیست');
+});
+$('#btnSupport').addEventListener('click',function(){
+  if(S.support)window.open('https://t.me/'+S.support,'_blank');
+  else toast('آی‌دی پشتیبانی تنظیم نشده است');
+});
+$('#btnAdmin').addEventListener('click',function(){
+  if(S.admin){go('admin')}
+  else{$('#loginPass').value='';openModal('#mLogin')}
+});
+$('#loginBtn').addEventListener('click',adminLogin);
+$('#loginPass').addEventListener('keydown',function(e){if(e.key==='Enter')adminLogin()});
+function adminLogin(){
+  var pass=$('#loginPass').value;
+  if(!pass)return toast('رمز را وارد کنید');
+  api('admin/login',{body:{pass:pass}}).then(function(r){
+    S.token=r.token;S.admin=true;
+    try{sessionStorage.setItem('tm_admin',r.token)}catch(e){}
+    closeModal('#mLogin');toast('خوش آمدید، مدیر');go('admin');
+  },function(){toast('رمز اشتباه است')});
+}
+function logoutAdmin(msg){
+  S.admin=false;S.token='';
+  try{sessionStorage.removeItem('tm_admin')}catch(e){}
+  go('settings');
+  if(msg)toast(msg);
+}
+$('#adLogout').addEventListener('click',function(){logoutAdmin('از حساب مدیر خارج شدید')});
+
+/* ---------- Admin ---------- */
+var adR=[];
+function renderAdmin(){
+  Promise.all([
+    api('admin/stats',{auth:1}),
+    api('admin/receipts',{auth:1}),
+    api('admin/orders',{auth:1}),
+    api('admin/resellers',{auth:1})
+  ]).then(function(r){
+    var stats=r[0],receipts=r[1].receipts||[],orders=r[2].orders||[],resellers=r[3].resellers||[];
+    $('#adStatPend').textContent=fa(stats.pending_receipts||0);
+    $('#adStatOrders').textContent=fa(stats.orders||0);
+    $('#adStatUsers').textContent=fa(stats.users||0);
+    adR=receipts;
+    $('#adReceipts').innerHTML=receipts.length?receipts.map(function(rc,i){
+      return '<div class="card ord">'+
+        '<div class="orow"><b>رسید #'+fa(rc.id)+'</b><span class="stx '+esc(rc.status)+'">'+(RS[rc.status]||esc(rc.status))+'</span></div>'+
+        '<div class="sub sm">'+fmt(rc.amount)+' • شناسه: '+esc(rc.chat_id)+' • '+fdate(rc.created_at)+'</div>'+
+        (rc.image?'<img class="rcth" src="'+rc.image+'" data-view="'+i+'" alt="رسید">':'')+
+        (rc.status==='pending'?'<div class="row2"><button class="mini ok" data-ap="'+rc.id+'" type="button">تأیید</button><button class="mini bad" data-rj="'+rc.id+'" type="button">رد</button></div>':'')+
+        '</div>';
+    }).join(''):'<p class="hint">رسیدی ثبت نشده است.</p>';
+    $('#adOrders').innerHTML=orders.length?orders.map(function(o){
+      return '<div class="card ord">'+
+        '<div class="orow"><b>#'+fa(o.id)+' '+esc(o.plan_name)+'</b><span class="stx '+esc(o.status)+'">'+(ST[o.status]||esc(o.status))+'</span></div>'+
+        '<div class="sub sm">شناسه: '+esc(o.chat_id)+' • '+fmt(o.price)+' • '+fdate(o.created_at)+'</div>'+
+        (o.config_link?'<code class="cfgsm">'+esc(o.config_link)+'</code>':'')+
+        (o.status==='pending'?'<div class="row2"><button class="mini ok" data-prov="'+o.id+'" type="button">'+(o.payment_status==='paid'?'ساخت / تلاش مجدد اشتراک':'تأیید پرداخت و ساخت اشتراک')+'</button><button class="mini bad" data-cc="'+o.id+'" type="button">لغو و عود وجه</button></div>':'')+
+        (o.panel_error?'<div class="sub sm">خطای پنل: '+esc(o.panel_error)+'</div>':'')+
+        '</div>';
+    }).join(''):'<p class="hint">سفارشی ثبت نشده است.</p>';
+    renderPlanEditor();
+    $('#adResellers').innerHTML=resellers.length?resellers.map(function(rr){
+      return '<div class="card ord">'+
+        '<div class="orow"><b>'+esc(rr.telegram)+'</b><span class="stx pending">'+(RS2[rr.status]||esc(rr.status))+'</span></div>'+
+        '<div class="sub sm">'+fa(rr.gb)+' گیگ • '+esc(rr.period)+' • '+fmt(rr.budget)+' • '+fdate(rr.created_at)+'</div>'+
+        (rr.notes?'<div class="sub sm">'+esc(rr.notes)+'</div>':'')+
+        '</div>';
+    }).join(''):'<p class="hint">درخواستی ثبت نشده است.</p>';
+  },function(e){
+    if(e&&e.status===401)logoutAdmin('نشست مدیر منقضی شد؛ دوباره وارد شوید');
+    else toast('خطا در دریافت داده‌های مدیریت');
+  });
+}
+function planRow(p){
+  return '<div class="prow" data-id="'+(p?esc(p.id):'')+'">'+
+    '<input class="inp pn" placeholder="نام پلن" value="'+(p?esc(p.name):'')+'">'+
+    '<select class="inp pt2"><option value="normal"'+((!p||p.type!=='fulltunnel')?' selected':'')+'>عادی</option><option value="fulltunnel"'+((p&&p.type==='fulltunnel')?' selected':'')+'>فول تانل</option></select>'+
+    '<input class="inp pg" type="number" inputmode="numeric" placeholder="گیگ" value="'+(p?p.gb||'':'')+'">'+
+    '<input class="inp pp" type="number" inputmode="numeric" placeholder="قیمت ریال" value="'+(p?p.price||'':'')+'">'+
+    '<input class="inp ptemplate" type="number" inputmode="numeric" placeholder="Template ID" value="'+(p?p.template_id||'':'')+'">'+
+    '<button class="mini bad" data-delrow type="button">حذف</button></div>';
+}
+function renderPlanEditor(){
+  $('#adPlans').innerHTML=(S.plans||[]).map(planRow).join('')||'<p class="hint">پلنی وجود ندارد؛ «افزودن پلن» را بزنید.</p>';
+}
+$('#adAddPlan').addEventListener('click',function(){
+  $('#adPlans').insertAdjacentHTML('beforeend',planRow(null));
+});
+$('#adPlans').addEventListener('click',function(e){
+  if(e.target.closest('[data-delrow]')){var r=e.target.closest('.prow');if(r)r.remove()}
+});
+$('#adSavePlans').addEventListener('click',function(){
+  var rows=$$('#adPlans .prow');
+  var plans=rows.map(function(r){
+    return{
+      id:r.dataset.id||undefined,
+      name:r.querySelector('.pn').value.trim(),
+      type:r.querySelector('.pt2').value,
+      gb:parseInt(r.querySelector('.pg').value,10)||0,
+      price:parseInt(r.querySelector('.pp').value,10)||0,
+      template_id:parseInt(r.querySelector('.ptemplate').value,10)||0
+    };
+  }).filter(function(p){return p.name&&p.price>0});
+  if(!plans.length)return toast('حداقل یک پلن معتبر وارد کنید');
+  api('admin/plans',{method:'PUT',body:{plans:plans},auth:1}).then(function(){
+    return api('plans');
+  }).then(function(r){
+    S.plans=r.plans||[];renderPlanEditor();renderPlans();toast('پلن‌ها ذخیره شد');
+  },function(e){
+    if(e&&e.status===401)logoutAdmin('نشست منقضی شد');
+    else toast('خطا در ذخیره پلن‌ها');
+  });
+});
+document.addEventListener('click',function(e){
+  var v=e.target.closest('[data-view]');
+  if(v){var img=adR[+v.dataset.view];if(img&&img.image){$('#viewImg').src=img.image;openModal('#mView')}return}
+  var ap=e.target.closest('[data-ap]');if(ap){receiptAction(ap.dataset.ap,'approve');return}
+  var rj=e.target.closest('[data-rj]');if(rj){receiptAction(rj.dataset.rj,'reject');return}
+  var pv=e.target.closest('[data-prov]');if(pv){orderAction(pv.dataset.prov,'provision');return}
+  var cc=e.target.closest('[data-cc]');if(cc){orderAction(cc.dataset.cc,'cancel');return}
+});
+function receiptAction(id,act){
+  api('admin/receipts/'+id+'/'+act,{method:'POST',auth:1}).then(function(){
+    toast(act==='approve'?'رسید تأیید شد و موجودی کاربر افزایش یافت':'رسید رد شد');
+    renderAdmin();
+  },function(e){
+    if(e&&e.status===401)logoutAdmin('نشست منقضی شد');
+    else toast('خطا در انجام عملیات');
+  });
+}
+function orderAction(id,act){
+  var opt={method:'POST',auth:1};
+  api('admin/orders/'+id+'/'+act,opt).then(function(){
+    toast(act==='provision'?'اشتراک در پنل ساخته و تحویل شد':'سفارش لغو و وجه عودت داده شد');
+    renderAdmin();
+  },function(e){
+    if(e&&e.status===401)logoutAdmin('نشست منقضی شد');
+    else toast('خطا در انجام عملیات');
+  });
+}
+
+/* ---------- Copyable numbers ---------- */
+document.addEventListener('click',function(e){
+  var c=e.target.closest('.copyable');if(!c)return;
+  var raw=c.dataset.copy!=null?String(c.dataset.copy):c.textContent;
+  var t=String(raw).replace(/[۰-۹]/g,function(d){return String(FA.indexOf(d))}).replace(/[^0-9\-]/g,'');
+  copyText(t||String(raw).trim());
+});
+
+/* ---------- Init ---------- */
+setTheme(store.get('theme','dark'));
+$('#setId').textContent=uid;
+moveGoo();
+boot();
+setTimeout(function(){var sp=$('#splash');if(sp)sp.classList.add('hide')},900);
+setTimeout(function(){var sp=$('#splash');if(sp)sp.remove()},1500);
+})();
+</script>
+</body>
+</html>
